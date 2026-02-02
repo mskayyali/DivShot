@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DivShot - Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+  <div class="settings-container">
+    <header class="settings-header">
+      <div class="header-content">
+        <h1>DIVSHOT</h1>
+        <p class="header-subtitle">Preferences & Settings</p>
+      </div>
+    </header>
+
+    <main class="settings-main">
+      <div class="settings-content">
+
+        <!-- Storage Section -->
+        <section class="settings-section">
+          <div class="section-header">
+            <h2>Storage</h2>
+            <p class="section-description">Control where and how screenshots are saved</p>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-item">
+              <div class="setting-label">
+                <h3>Save Mode</h3>
+                <p>Choose whether to prompt for location or use a default folder</p>
+              </div>
+
+              <div class="storage-options">
+                <div class="storage-option" id="saveAsOption">
+                  <div class="option-radio"></div>
+                  <div class="option-content">
+                    <div class="option-title">Ask Every Time</div>
+                    <div class="option-description">Choose location for each screenshot</div>
+                  </div>
+                </div>
+
+                <div class="storage-option" id="defaultFolderOption">
+                  <div class="option-radio"></div>
+                  <div class="option-content">
+                    <div class="option-title">Default Folder</div>
+                    <div class="option-description">Save automatically to specified folder</div>
+                  </div>
+                </div>
+
+                <div class="storage-option" id="clipboardOption">
+                  <div class="option-radio"></div>
+                  <div class="option-content">
+                    <div class="option-title">Copy to Clipboard</div>
+                    <div class="option-description">Paste directly into Figma, Keynote, etc.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-item" id="folderPathSetting" style="display: none;">
+              <div class="setting-label">
+                <h3>Folder Path</h3>
+                <p>Relative to your Downloads folder</p>
+              </div>
+
+              <div class="input-container">
+                <input type="text" id="folderPath" class="text-input" placeholder="screenshots/" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screenshot Section -->
+        <section class="settings-section">
+          <div class="section-header">
+            <h2>Screenshot Quality</h2>
+            <p class="section-description">Adjust capture settings for optimal quality</p>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-item">
+              <div class="setting-label">
+                <h3>File Format</h3>
+                <p>Image format for saved screenshots</p>
+              </div>
+
+              <select id="formatSelect" class="select-input">
+                <option value="png">PNG (Lossless)</option>
+                <option value="jpeg">JPEG (Smaller file size)</option>
+              </select>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label">
+                <h3>Screenshot Style</h3>
+                <p>Visual presentation of the capture</p>
+              </div>
+
+              <select id="styleSelect" class="select-input">
+                <option value="standard">Standard (Flat)</option>
+                <option value="isometric">Isometric (3D View)</option>
+              </select>
+            </div>
+
+            <div class="setting-item isometric-options" id="isometricOptions" style="display: none;">
+              <div class="setting-label">
+                <h3>Isometric Options</h3>
+                <p>Customize the 3D effect</p>
+              </div>
+
+              <div class="iso-controls">
+                <div class="iso-direction-group">
+                  <span class="iso-label">Direction</span>
+                  <div class="iso-direction-buttons">
+                    <button type="button" class="iso-dir-btn" data-dir="top-left" title="Top Left">↖</button>
+                    <button type="button" class="iso-dir-btn active" data-dir="top-right" title="Top Right">↗</button>
+                  </div>
+                </div>
+
+                <label class="iso-shadow-toggle">
+                  <input type="checkbox" id="isoShadow" checked />
+                  <span class="checkbox-custom"></span>
+                  <span>Add Drop Shadow</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="setting-item" id="jpegQualitySetting" style="display: none;">
+              <div class="setting-label">
+                <h3>JPEG Quality</h3>
+                <p>Higher quality means larger file size</p>
+              </div>
+
+              <div class="slider-container">
+                <input type="range" id="jpegQuality" class="slider" min="50" max="100" value="95" />
+                <div class="slider-value"><span id="qualityValue">95</span>%</div>
+              </div>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-label">
+                <h3>Filename Pattern</h3>
+                <p>Template for screenshot filenames</p>
+              </div>
+
+              <div class="input-container">
+                <input type="text" id="filenamePattern" class="text-input" placeholder="screenshot-{timestamp}" />
+                <div class="input-hint">
+                  Available variables: <code>{timestamp}</code>, <code>{date}</code>, <code>{time}</code>,
+                  <code>{element}</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Behavior Section -->
+        <section class="settings-section">
+          <div class="section-header">
+            <h2>Behavior</h2>
+            <p class="section-description">Customize inspection and capture behavior</p>
+          </div>
+
+          <div class="setting-group">
+            <div class="setting-item checkbox-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="addMargin" />
+                <span class="checkbox-custom"></span>
+                <div class="checkbox-text">
+                  <div class="checkbox-title">Add Breathing Room</div>
+                  <div class="checkbox-description">Adds a 20px padding around the element for a centered look</div>
+                </div>
+              </label>
+            </div>
+
+
+
+            <div class="setting-item checkbox-item">
+              <label class="checkbox-label">
+                <input type="checkbox" id="showNotifications" checked />
+                <span class="checkbox-custom"></span>
+                <div class="checkbox-text">
+                  <div class="checkbox-title">Show Notifications</div>
+                  <div class="checkbox-description">Display notification when screenshot is saved</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Save Button -->
+        <div class="settings-actions">
+          <button class="danger-button" id="resetButton">Reset All Settings</button>
+          <div class="credits">By <a href="https://mskayyali.com" target="_blank"
+              style="color: inherit; text-decoration: none;">Saleh Kayyali</a></div>
+          <div class="save-group">
+            <span class="save-status" id="saveStatus"></span>
+            <button class="primary-button" id="saveButton">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Reset Section -->
+
+      </div>
+    </main>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+
+</html>

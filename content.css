@@ -1,0 +1,102 @@
+.div-inspector-overlay {
+  position: fixed;
+  pointer-events: none;
+  border: 2px solid #00ff00;
+  background: transparent;
+  z-index: 2147483646;
+  box-sizing: border-box;
+}
+
+.div-inspector-label {
+  position: fixed;
+  background: #000000;
+  color: #00ff00;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: normal;
+  z-index: 2147483647;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.div-inspector-active {
+  cursor: crosshair !important;
+}
+
+.div-inspector-active * {
+  cursor: crosshair !important;
+}
+
+/* Multi-select: selected element indicator */
+.div-inspector-selected {
+  outline: 2px dashed #00ff00 !important;
+  outline-offset: -2px;
+  background-color: rgba(0, 255, 0, 0.05) !important;
+}
+
+/* Contextual Guidance Chip */
+.div-inspector-guidance {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(12px) saturate(180%);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  z-index: 2147483647;
+  pointer-events: none;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.div-inspector-guidance .guidance-icon {
+  color: #00ff88;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.div-inspector-guidance .guidance-text {
+  color: #fff;
+  font-weight: 500;
+}
+
+.div-inspector-guidance .guidance-shortcuts {
+  display: flex;
+  gap: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding-left: 16px;
+  color: #a0a0a5;
+  font-size: 11px;
+}
+
+.div-inspector-guidance kbd {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  color: #00ff88;
+  font-family: inherit;
+  margin-right: 4px;
+}
+
+.div-inspector-guidance .guidance-mode-badge {
+  background: rgba(0, 255, 136, 0.1);
+  color: #00ff88;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

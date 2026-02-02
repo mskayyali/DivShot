@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to DivShot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Caveat:wght@500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+
+<body>
+  <div class="onboarding-container">
+    <header class="onboarding-header">
+      <div class="logo-wrapper">
+        <h1 class="logo">DivShot</h1>
+        <svg class="scribble-arrow" viewBox="0 0 120 90" fill="none">
+          <!-- Looping arrow -->
+          <path d="M80 75 C 55 78, 0 70, 20 40 C 35 15, 60 25, 65 25" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" fill="none" />
+          <path d="M58 20 L 65 25 L 58 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" fill="none" />
+        </svg>
+        <p class="scribble-text">Elements make web pages. Sometimes you just want a screenshot of one. (or some)</p>
+      </div>
+    </header>
+
+    <main class="onboarding-main">
+      <div class="onboarding-content">
+        <div class="features-section">
+          <div class="feature">
+            <span class="feature-icon">🎯</span>
+            <div class="feature-content">
+              <div class="feature-title">Point & Capture</div>
+              <div class="feature-desc">Hover any element and click to capture instantly</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-icon">✨</span>
+            <div class="feature-content">
+              <div class="feature-title">Multi-Select</div>
+              <div class="feature-desc">Shift+Click to combine multiple elements beautifully</div>
+            </div>
+          </div>
+
+          <div class="feature">
+            <span class="feature-icon">💎</span>
+            <div class="feature-content">
+              <div class="feature-title">Pixel-Perfect</div>
+              <div class="feature-desc">High-resolution Retina captures every time</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="onboarding-settings">
+          <div class="storage-section">
+            <div class="section-label">Save Location</div>
+            <div class="storage-options">
+              <label class="storage-option">
+                <input type="radio" name="storage" value="saveAs" checked>
+                <span class="radio-custom"></span>
+                <span>Ask every time</span>
+              </label>
+              <label class="storage-option">
+                <input type="radio" name="storage" value="defaultFolder">
+                <span class="radio-custom"></span>
+                <span>Default folder</span>
+              </label>
+              <label class="storage-option">
+                <input type="radio" name="storage" value="clipboard">
+                <span class="radio-custom"></span>
+                <span>Copy to clipboard</span>
+              </label>
+            </div>
+
+            <div class="folder-input-wrapper" id="folderInputWrapper">
+              <input type="text" class="folder-input" id="folderPath" placeholder="screenshots/" value="screenshots/">
+            </div>
+          </div>
+
+          <div class="style-section">
+            <div class="section-label">Screenshot Style</div>
+            <div class="storage-options">
+              <label class="storage-option">
+                <input type="radio" name="style" value="standard" checked>
+                <span class="radio-custom"></span>
+                <span>Standard (Flat)</span>
+              </label>
+              <label class="storage-option">
+                <input type="radio" name="style" value="isometric">
+                <span class="radio-custom"></span>
+                <span>Isometric (3D)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="onboarding-actions">
+      <div class="hints-list">
+        <span><kbd>Alt</kbd> + <kbd>D</kbd> Activate</span>
+        <span><kbd>Shift</kbd> + <kbd>Click</kbd> Multi-select</span>
+        <span><kbd>ESC</kbd> Cancel</span>
+      </div>
+      <div class="action-group">
+        <div class="credits">By <a href="https://mskayyali.com" target="_blank">Saleh Kayyali</a></div>
+        <button class="primary-button" id="getStartedBtn">Get Started</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+
+</html>
